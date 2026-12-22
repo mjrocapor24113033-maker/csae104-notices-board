@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Campus Notices Board</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Log In</h1>
+
+        <p>
+            Welcome back to Campus Notices Board.
+        </p>
+
+
+        <form id="login" novalidate>
+
+            <label>
+                Email
+
+                <input
+                    name="email"
+                    type="email"
+                    autocomplete="email">
+            </label>
+
+
+            <label>
+                Password
+
+                <input
+                    name="password"
+                    type="password"
+                    autocomplete="current-password">
+            </label>
+
+
+            <p
+                id="message"
+                class="error"
+                role="alert">
+            </p>
+
+
+            <button class="btn" type="submit">
+                Log In
+            </button>
+
+        </form>
+
+
+        <p>
+            New here?
+
+            <a href="register.html">
+                Register
+            </a>
+        </p>
+
+    </main>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
