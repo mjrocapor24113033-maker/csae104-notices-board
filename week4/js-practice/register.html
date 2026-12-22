@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Campus Notices Board</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Create Account</h1>
+
+        <p>
+            Register to access the Campus Notices Board.
+        </p>
+
+
+        <form id="register" novalidate>
+
+
+            <!-- NAME -->
+
+            <label>
+                Name
+
+                <input
+                    name="name"
+                    autocomplete="name"
+                >
+
+            </label>
+
+
+            <!-- EMAIL -->
+
+            <label>
+                Email
+
+                <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                >
+
+            </label>
+
+
+            <!-- PASSWORD -->
+
+            <label>
+                Password
+
+                <input
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                >
+
+            </label>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <label>
+                Confirm Password
+
+                <input
+                    name="confirm"
+                    type="password"
+                    autocomplete="new-password"
+                >
+
+            </label>
+
+
+            <!-- ERROR MESSAGE -->
+
+            <p
+                id="message"
+                class="error"
+                role="alert">
+            </p>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button class="btn" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p>
+            Already registered?
+
+            <a href="login.html">
+                Log in
+            </a>
+        </p>
+
+    </main>
+
+    <script src="register.js"></script>
+
+</body>
+
+</html>
