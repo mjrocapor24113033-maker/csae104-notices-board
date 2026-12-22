@@ -1,0 +1,44 @@
+CSAE 104 - WEEK 4 LABORATORY
+HTTP REQUEST AND RESPONSE INSPECTION
+
+Name: Mikaella Joy Rocapor
+Section: BSCS3G
+
+QUESTION 1:
+
+What are the method, status code, and
+Content-Type of the first request for
+https://example.com?
+
+Request URL: https://example.com/
+Request Method: GET
+Status Code: 200 OK
+Content-Type: text/html; charset=utf-8
+
+
+QUESTION 2:
+What status code do you get for
+https://jsonplaceholder.typicode.com/posts/9999?
+
+Status Code: [Check Network tab]
+
+Meaning:
+HTTP 404 Not Found means the server
+could not find the requested resource.
+
+
+QUESTION 3:
+Why does a browser make several requests
+to show one page?
+
+Answer:
+A browser makes several requests because
+a webpage contains different resources,
+such as HTML, CSS, JavaScript, and images.
+The browser downloads these resources
+separately and combines them to display
+the complete webpage.
+
+
+NETWORK SCREENSHOT:
+network-screenshot.png
