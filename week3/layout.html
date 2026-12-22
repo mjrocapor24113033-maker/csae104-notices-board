@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Week 3 Layout Practical</title>
+
+    <style>
+
+        /* GENERAL STYLES */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            padding: 20px;
+
+            font-family: Arial, sans-serif;
+
+            background-color: #f4f6fa;
+        }
+
+
+        .box {
+            padding: 30px;
+
+            text-align: center;
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            border-radius: 8px;
+        }
+
+
+        .a {
+            background-color: #e74c3c;
+        }
+
+        .b {
+            background-color: #3498db;
+        }
+
+        .c {
+            background-color: #27ae60;
+        }
+
+        .d {
+            background-color: #f39c12;
+        }
+
+        .e {
+            background-color: #8e44ad;
+        }
+
+        .f {
+            background-color: #16a085;
+        }
+
+
+        /* ============================
+           FLEXBOX VERSION
+        ============================ */
+
+        .flex-layout {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 40px;
+        }
+
+
+        .flex-layout .box {
+            flex: 1 1 100%;
+
+            min-width: 0;
+        }
+
+
+        /* ============================
+           GRID VERSION
+        ============================ */
+
+        .grid-layout {
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 10px;
+        }
+
+
+        /* ============================
+           RESPONSIVE LAYOUT
+        ============================ */
+
+        @media (min-width: 600px) {
+
+            .flex-layout .a {
+                flex-basis: 100%;
+            }
+
+            .flex-layout .b {
+                flex: 2 1 0;
+            }
+
+            .flex-layout .c {
+                flex: 1 1 0;
+            }
+
+            .flex-layout .d,
+            .flex-layout .e,
+            .flex-layout .f {
+                flex: 1 1 0;
+            }
+
+
+            .grid-layout {
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
+
+                grid-template-areas:
+                    "a a a"
+                    "b b c"
+                    "d e f";
+            }
+
+
+            .grid-layout .a {
+                grid-area: a;
+            }
+
+            .grid-layout .b {
+                grid-area: b;
+            }
+
+            .grid-layout .c {
+                grid-area: c;
+            }
+
+            .grid-layout .d {
+                grid-area: d;
+            }
+
+            .grid-layout .e {
+                grid-area: e;
+            }
+
+            .grid-layout .f {
+                grid-area: f;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- FLEXBOX LAYOUT -->
+
+    <section class="flex-layout" aria-label="Flexbox layout">
+
+        <div class="box a">A</div>
+
+        <div class="box b">B</div>
+
+        <div class="box c">C</div>
+
+        <div class="box d">D</div>
+
+        <div class="box e">E</div>
+
+        <div class="box f">F</div>
+
+    </section>
+
+
+    <!-- GRID LAYOUT -->
+
+    <section class="grid-layout"       aria-label="Grid layout">
+
+        <div class="box a">A</div>
+
+        <div class="box b">B</div>
+
+        <div class="box c">C</div>
+
+        <div class="box d">D</div>
+
+        <div class="box e">E</div>
+
+        <div class="box f">F</div>
+
+    </section>
+
+</body>
+</html>
