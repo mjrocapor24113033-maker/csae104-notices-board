@@ -1,9 +1,7 @@
 /* =====================================
-   WEEK 4 - CAMPUS NOTICES BOARD
+   CAMPUS NOTICES BOARD
+   AUTHENTICATION PAGES
 ===================================== */
-
-
-/* GENERAL STYLING */
 
 * {
     box-sizing: border-box;
@@ -17,7 +15,6 @@ body {
     min-height: 100vh;
 
     display: grid;
-
     place-items: center;
 
     background: #f2f6f4;
@@ -26,9 +23,6 @@ body {
 
     padding: 20px;
 }
-
-
-/* MAIN CONTAINER */
 
 main {
     width: min(26rem, 92vw);
@@ -46,11 +40,10 @@ main {
 }
 
 
-/* SPLASH PAGE */
+/* SPLASH */
 
 .splash main {
     background: transparent;
-
     box-shadow: none;
 }
 
@@ -71,7 +64,6 @@ main {
     display: block;
 
     height: 100%;
-
     width: 0;
 
     background: #1f7a5c;
@@ -142,6 +134,8 @@ label {
 }
 
 input {
+    width: 100%;
+
     padding: 0.55rem;
 
     font-size: 1rem;
@@ -149,12 +143,10 @@ input {
     border: 1px solid #9fb3aa;
 
     border-radius: 6px;
-
-    width: 100%;
 }
 
 
-/* ERROR MESSAGE */
+/* MESSAGES */
 
 .error {
     color: #b8453a;
@@ -164,53 +156,10 @@ input {
     margin: 0;
 }
 
-
-/* SUCCESS MESSAGE */
-
 .ok {
     color: #1f7a5c;
 
     min-height: 1.2em;
 
     margin: 0;
-}
-
-
-/* CAMPUS NOTICES LIST */
-
-#list {
-    text-align: left;
-
-    padding-left: 20px;
-}
-
-#list li {
-    background: #edf7f1;
-
-    margin-bottom: 12px;
-
-    padding: 12px;
-
-    border-radius: 8px;
-}
-
-#list p {
-    margin: 8px 0;
-}
-
-#result-count {
-    font-size: 0.9rem;
-
-    color: #53665d;
-}
-
-
-/* RESPONSIVE DESIGN */
-
-@media (min-width: 600px) {
-
-    main {
-        width: min(38rem, 92vw);
-    }
-
 }

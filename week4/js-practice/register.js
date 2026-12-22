@@ -1,29 +1,21 @@
-// ======================================
-// REGISTRATION PAGE
-// ======================================
-
+// =====================================
+// REGISTRATION
+// =====================================
 
 const form = document.querySelector("#register");
 
 const message = document.querySelector("#message");
 
 
-// ======================================
-// VALIDATION FUNCTION
-// ======================================
+// VALIDATE REGISTRATION
 
 function validate(data) {
-
-    // CHECK NAME
 
     if (data.name.trim() === "") {
 
         return "Enter your name.";
 
     }
-
-
-    // CHECK EMAIL
 
     if (
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
@@ -33,17 +25,11 @@ function validate(data) {
 
     }
 
-
-    // CHECK PASSWORD LENGTH
-
     if (data.password.length < 8) {
 
         return "The password needs at least 8 characters.";
 
     }
-
-
-    // CHECK CONFIRM PASSWORD
 
     if (data.password !== data.confirm) {
 
@@ -51,32 +37,22 @@ function validate(data) {
 
     }
 
-
     return null;
 
 }
 
 
-// ======================================
 // FORM SUBMISSION
-// ======================================
 
 form.addEventListener("submit", (event) => {
 
     event.preventDefault();
 
-
-    // COLLECT FORM DATA
-
     const data = Object.fromEntries(
         new FormData(form)
     );
 
-
-    // VALIDATE DATA
-
     const problem = validate(data);
-
 
     if (problem) {
 
@@ -87,25 +63,17 @@ form.addEventListener("submit", (event) => {
     }
 
 
-    // NORMALIZE EMAIL
-
     const email = data.email
         .trim()
         .toLowerCase();
 
-
-    // GET SAVED USERS
 
     const users = JSON.parse(
         localStorage.getItem("users") || "[]"
     );
 
 
-    // CHECK DUPLICATE EMAIL
-
-    if (
-        users.some((u) => u.email === email)
-    ) {
+    if (users.some((u) => u.email === email)) {
 
         message.textContent =
             "That email is already registered.";
@@ -115,7 +83,7 @@ form.addEventListener("submit", (event) => {
     }
 
 
-    // SAVE USER WITHOUT PASSWORD
+    // DEMO ONLY: PASSWORD IS NOT STORED
 
     users.push({
 
@@ -131,8 +99,6 @@ form.addEventListener("submit", (event) => {
         JSON.stringify(users)
     );
 
-
-    // REDIRECT TO LOGIN
 
     location.href = "login.html?registered=1";
 

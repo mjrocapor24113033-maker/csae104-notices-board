@@ -1,7 +1,7 @@
-// ======================================
-// WEEK 4 LABORATORY
+// =====================================
+// WEEK 3 + WEEK 4
 // JAVASCRIPT AND DOM
-// ======================================
+// =====================================
 
 
 // IMPORT NOTICES
@@ -9,9 +9,9 @@
 import { notices } from "./notices.js";
 
 
-// ======================================
+// =====================================
 // USER SESSION
-// ======================================
+// =====================================
 
 const user = JSON.parse(
     sessionStorage.getItem("user") || "null"
@@ -19,7 +19,7 @@ const user = JSON.parse(
 
 if (!user) {
 
-    location.href = "splash.html";
+    location.replace("splash.html");
 
 } else {
 
@@ -29,9 +29,9 @@ if (!user) {
 }
 
 
-// ======================================
+// =====================================
 // LOG OUT
-// ======================================
+// =====================================
 
 const logout = document.querySelector("#logout");
 
@@ -44,9 +44,9 @@ logout.addEventListener("click", () => {
 });
 
 
-// ======================================
-// ARROW FUNCTION EXERCISES
-// ======================================
+// =====================================
+// ARROW FUNCTIONS
+// =====================================
 
 const double = (n) => n * 2;
 
@@ -55,37 +55,19 @@ const greet = (name) => `Hello, ${name}`;
 const isLong = (text) => text.length > 20;
 
 
-// Expected results:
-// double(4) = 8
-// greet("Ana") = "Hello, Ana"
-// isLong("short") = false
-
-
-// ======================================
+// =====================================
 // ARRAY METHODS
-// ======================================
+// =====================================
 
 const items = [
 
-    {
-        name: "Coffee sachet",
-        price: 8
-    },
+    { name: "Coffee sachet", price: 8 },
 
-    {
-        name: "Biscuit",
-        price: 12
-    },
+    { name: "Biscuit", price: 12 },
 
-    {
-        name: "Softdrink",
-        price: 25
-    },
+    { name: "Softdrink", price: 25 },
 
-    {
-        name: "Candy",
-        price: 2
-    }
+    { name: "Candy", price: 2 }
 
 ];
 
@@ -112,22 +94,14 @@ const total = items.reduce(
 );
 
 
-// Expected:
-// names = 4 product names
-// cheap = 3 products
-// total = 47
-
-
-// ======================================
+// =====================================
 // DESTRUCTURING AND SPREAD
-// ======================================
+// =====================================
 
 const notice = {
 
     id: 1,
-
     title: "Library hours",
-
     pinned: false
 
 };
@@ -138,27 +112,44 @@ const notice = {
 const { title } = notice;
 
 
-// SPREAD OPERATOR
+// SPREAD
 
 const pinnedNotice = {
 
     ...notice,
-
     pinned: true
 
 };
 
 
-// Original:
-// notice.pinned = false
+// =====================================
+// JAVASCRIPT EXERCISE CHECKS
+// =====================================
 
-// Updated:
-// pinnedNotice.pinned = true
+// These checks run without cluttering the Console.
+
+console.assert(double(4) === 8);
+
+console.assert(greet("Ana") === "Hello, Ana");
+
+console.assert(isLong("short") === false);
+
+console.assert(names.length === 4);
+
+console.assert(cheap.length === 3);
+
+console.assert(total === 47);
+
+console.assert(title === "Library hours");
+
+console.assert(notice.pinned === false);
+
+console.assert(pinnedNotice.pinned === true);
 
 
-// ======================================
+// =====================================
 // DOM ELEMENTS
-// ======================================
+// =====================================
 
 const list = document.querySelector("#list");
 
@@ -168,48 +159,97 @@ const resultCount =
     document.querySelector("#result-count");
 
 
-// ======================================
+// =====================================
 // RENDER NOTICES
-// ======================================
+// =====================================
 
 function render(items) {
 
-    // Remove previous notices
+    // CLEAR EXISTING NOTICES
 
-    list.innerHTML = "";
+    list.replaceChildren();
 
 
-    // Display matching notices
+    // DISPLAY NOTICES
 
     items.forEach((n) => {
 
-        const li = document.createElement("li");
+        const article =
+            document.createElement("article");
 
-        const heading = document.createElement("strong");
+        article.className = "notice";
+
+
+        // PINNED NOTICE
+
+        if (n.pinned) {
+
+            article.classList.add("pinned");
+
+        }
+
+
+        // NOTICE TITLE
+
+        const heading =
+            document.createElement("h3");
 
         heading.textContent = n.title;
 
-        const description = document.createElement("p");
+
+        // CATEGORY
+
+        const category =
+            document.createElement("span");
+
+        category.className = "tag";
+
+        category.textContent = n.category;
+
+
+        // DESCRIPTION
+
+        const description =
+            document.createElement("p");
 
         description.textContent = n.message;
 
-        const category = document.createElement("small");
 
-        category.textContent =
-            `Category: ${n.category}`;
+        // ADD CONTENT
 
-        li.appendChild(heading);
+        article.appendChild(heading);
 
-        li.appendChild(description);
+        article.appendChild(category);
 
-        li.appendChild(category);
+        article.appendChild(description);
 
-        list.appendChild(li);
+
+        // PINNED LABEL
+
+        if (n.pinned) {
+
+            const pinnedLabel =
+                document.createElement("p");
+
+            pinnedLabel.className =
+                "pinned-label";
+
+            pinnedLabel.textContent =
+                "📌 Pinned Notice";
+
+            article.appendChild(pinnedLabel);
+
+        }
+
+
+        // ADD ARTICLE TO GRID
+
+        list.appendChild(article);
 
     });
 
 
-    // Display number of results
+    // UPDATE RESULT COUNT
 
     resultCount.textContent =
         `${items.length} notice(s) found.`;
@@ -217,14 +257,16 @@ function render(items) {
 }
 
 
+// =====================================
 // DISPLAY ALL NOTICES
+// =====================================
 
 render(notices);
 
 
-// ======================================
+// =====================================
 // SEARCH EVENT
-// ======================================
+// =====================================
 
 search.addEventListener("input", () => {
 
@@ -233,18 +275,18 @@ search.addEventListener("input", () => {
         .toLowerCase();
 
 
-    // FILTER MATCHING NOTICES
-
     const matches = notices.filter((n) => {
 
-        return n.title
-            .toLowerCase()
-            .includes(text);
+        return (
+            n.title.toLowerCase().includes(text) ||
+
+            n.message.toLowerCase().includes(text) ||
+
+            n.category.toLowerCase().includes(text)
+        );
 
     });
 
-
-    // DISPLAY FILTERED RESULTS
 
     render(matches);
 

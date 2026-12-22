@@ -1,0 +1,433 @@
+/* =====================================
+   WEEK 3 + WEEK 4
+   CAMPUS NOTICES BOARD
+===================================== */
+
+
+/* GLOBAL STYLES */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f4f6fa;
+    color: #222;
+
+    line-height: 1.6;
+
+    display: grid;
+    gap: 16px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =====================================
+   HEADER - FLEXBOX
+===================================== */
+
+header {
+    background-color: #173b70;
+    color: white;
+
+    padding: 20px 16px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px 24px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+
+/* NAVIGATION */
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px 16px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: inline-block;
+
+    color: white;
+    text-decoration: none;
+
+    padding: 10px 12px;
+
+    border-radius: 5px;
+
+    background-color: #285594;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: #3e70b5;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 24px auto;
+    padding: 0 16px;
+
+    min-width: 0;
+}
+
+main h2 {
+    color: #173b70;
+}
+
+
+/* =====================================
+   USER SECTION
+===================================== */
+
+.user-section {
+    background-color: white;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.user-section h2 {
+    margin-top: 0;
+}
+
+#welcome {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+
+/* LOGOUT BUTTON */
+
+#logout {
+    background-color: #1f7a5c;
+
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 12px 20px;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+}
+
+#logout:hover {
+    background-color: #176247;
+}
+
+
+/* =====================================
+   SEARCH
+===================================== */
+
+.intro {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.search-container {
+    margin-bottom: 15px;
+}
+
+.search-container label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+#search {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 12px;
+
+    font-size: 1rem;
+
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+#search:focus {
+    outline: 2px solid #225eb0;
+    outline-offset: 2px;
+}
+
+#result-count {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   NOTICE GRID - MOBILE FIRST
+===================================== */
+
+.notices {
+    display: grid;
+
+    gap: 16px;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+}
+
+
+/* NOTICE CARDS */
+
+.notice {
+    background-color: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    border-left: 5px solid #225eb0;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.08);
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.notice h3 {
+    margin-top: 0;
+
+    color: #173b70;
+
+    font-size: 1.15rem;
+}
+
+.notice p {
+    margin-bottom: 10px;
+}
+
+
+/* CATEGORY TAG */
+
+.tag {
+    display: inline-block;
+
+    background-color: #dceaff;
+    color: #154279;
+
+    font-size: 0.85rem;
+    font-weight: bold;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+}
+
+
+/* PINNED NOTICE */
+
+.pinned {
+    border-left-color: #e5a500;
+}
+
+.pinned-label {
+    color: #9a6700;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+aside {
+    background-color: white;
+
+    padding: 20px;
+    margin: 0 16px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.08);
+
+    min-width: 0;
+}
+
+aside h2 {
+    color: #173b70;
+    margin-top: 0;
+}
+
+
+/* RESPONSIVE TABLE */
+
+table {
+    display: block;
+
+    overflow-x: auto;
+
+    max-width: 100%;
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+caption {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+
+    padding: 10px;
+
+    text-align: left;
+}
+
+th {
+    background-color: #173b70;
+    color: white;
+}
+
+.reminder {
+    margin-top: 20px;
+
+    padding: 10px;
+
+    background-color: #fff4d6;
+
+    border-left: 4px solid #e5a500;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    background-color: #173b70;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 25px 16px;
+}
+
+footer h2 {
+    margin-top: 0;
+}
+
+
+/* =====================================
+   TABLET - 600PX
+===================================== */
+
+@media (min-width: 600px) {
+
+    .notices {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    header {
+        padding: 20px 24px;
+    }
+
+}
+
+
+/* =====================================
+   DESKTOP - 960PX
+===================================== */
+
+@media (min-width: 960px) {
+
+    body {
+        grid-template-columns:
+            minmax(0, 1fr) 300px;
+
+        grid-template-areas:
+            "header header"
+            "main aside"
+            "footer footer";
+
+        align-items: start;
+    }
+
+    header {
+        grid-area: header;
+
+        padding: 24px 32px;
+    }
+
+    main {
+        grid-area: main;
+
+        margin: 24px auto;
+    }
+
+    aside {
+        grid-area: aside;
+
+        margin: 24px 16px 0 0;
+    }
+
+    footer {
+        grid-area: footer;
+    }
+
+    .notices {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
