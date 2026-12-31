@@ -1,48 +1,33 @@
-// =====================================
-// REGISTRATION
-// =====================================
-
 const form = document.querySelector("#register");
 
 const message = document.querySelector("#message");
 
 
-// VALIDATE REGISTRATION
+// Validate registration
 
 function validate(data) {
 
     if (data.name.trim() === "") {
-
         return "Enter your name.";
-
     }
 
-    if (
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
-    ) {
-
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
         return "Enter a valid email address.";
-
     }
 
     if (data.password.length < 8) {
-
         return "The password needs at least 8 characters.";
-
     }
 
     if (data.password !== data.confirm) {
-
         return "The two passwords do not match.";
-
     }
 
     return null;
-
 }
 
 
-// FORM SUBMISSION
+// Registration event
 
 form.addEventListener("submit", (event) => {
 
@@ -59,47 +44,39 @@ form.addEventListener("submit", (event) => {
         message.textContent = problem;
 
         return;
-
     }
 
-
-    const email = data.email
-        .trim()
-        .toLowerCase();
-
+    const email = data.email.trim().toLowerCase();
 
     const users = JSON.parse(
         localStorage.getItem("users") || "[]"
     );
 
+    const existingUser = users.some(
+        (user) => user.email === email
+    );
 
-    if (users.some((u) => u.email === email)) {
+    if (existingUser) {
 
         message.textContent =
             "That email is already registered.";
 
         return;
-
     }
 
-
-    // DEMO ONLY: PASSWORD IS NOT STORED
+    // Store only name and email.
+    // Passwords are not stored in this classroom demo.
 
     users.push({
-
         name: data.name.trim(),
-
         email: email
-
     });
-
 
     localStorage.setItem(
         "users",
         JSON.stringify(users)
     );
 
-
-    location.href = "login.html?registered=1";
+    window.location.href = "login.html?registered=1";
 
 });

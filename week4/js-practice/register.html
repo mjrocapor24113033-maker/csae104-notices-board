@@ -2,93 +2,67 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register | Campus Notices Board</title>
+    <title>Register | Rosario</title>
 
     <link rel="stylesheet" href="auth.css">
-
 </head>
 
 <body>
 
     <main>
 
-        <h1>Register</h1>
+        <h1>Create Account</h1>
 
-        <p>Create your Campus Notices account.</p>
-
+        <p>Rosario, La Union Notices Board</p>
 
         <form id="register" novalidate>
 
             <label>
                 Name
-
-                <input
-                    name="name"
-                    autocomplete="name">
+                <input name="name" autocomplete="name">
             </label>
-
 
             <label>
                 Email
-
-                <input
-                    name="email"
-                    type="email"
-                    autocomplete="email">
+                <input name="email" type="email" autocomplete="email">
             </label>
-
 
             <label>
                 Password
-
-                <input
-                    name="password"
-                    type="password"
-                    autocomplete="new-password">
+                <input name="password" type="password" autocomplete="new-password">
             </label>
-
 
             <label>
                 Confirm Password
-
-                <input
-                    name="confirm"
-                    type="password"
-                    autocomplete="new-password">
+                <input name="confirm" type="password" autocomplete="new-password">
             </label>
 
+            <p id="message" class="error" role="alert"></p>
 
-            <p
-                id="message"
-                class="error"
-                role="alert">
-            </p>
-
-
-            <button class="btn" type="submit">
+            <button type="submit" class="btn">
                 Create Account
             </button>
 
         </form>
 
-
         <p>
             Already registered?
-
-            <a href="login.html">
-                Log in
-            </a>
+            <a href="login.html">Log in</a>
         </p>
+
+        <small>
+            Classroom demonstration only.
+            Do not use a real password.
+        </small>
 
     </main>
 
     <script src="register.js"></script>
 
 </body>
+
 </html>

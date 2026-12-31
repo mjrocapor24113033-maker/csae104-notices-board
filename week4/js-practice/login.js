@@ -1,16 +1,12 @@
-// =====================================
-// LOGIN
-// =====================================
-
 const form = document.querySelector("#login");
 
 const message = document.querySelector("#message");
 
 
-// REGISTRATION SUCCESS MESSAGE
+// Show successful registration message
 
 const params = new URLSearchParams(
-    location.search
+    window.location.search
 );
 
 if (params.get("registered")) {
@@ -23,33 +19,28 @@ if (params.get("registered")) {
 }
 
 
-// LOGIN FORM
+// Login event
 
 form.addEventListener("submit", (event) => {
 
     event.preventDefault();
 
-
     const email = form.elements.email.value
         .trim()
         .toLowerCase();
 
-
-    const password =
-        form.elements.password.value;
-
+    const password = form.elements.password.value;
 
     const users = JSON.parse(
         localStorage.getItem("users") || "[]"
     );
 
-
     const user = users.find(
-        (u) => u.email === email
+        (user) => user.email === email
     );
 
-
-    // DEMONSTRATION LOGIN ONLY
+    // Classroom demonstration:
+    // Check registered email and password length only.
 
     if (!user || password.length < 8) {
 
@@ -59,16 +50,13 @@ form.addEventListener("submit", (event) => {
             "The email or password is not right.";
 
         return;
-
     }
-
 
     sessionStorage.setItem(
         "user",
         JSON.stringify(user)
     );
 
-
-    location.href = "index.html";
+    window.location.href = "index.html";
 
 });

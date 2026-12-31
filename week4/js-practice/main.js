@@ -1,51 +1,7 @@
-// =====================================
-// WEEK 3 + WEEK 4
-// JAVASCRIPT AND DOM
-// =====================================
-
-
-// IMPORT NOTICES
-
 import { notices } from "./notices.js";
 
-
 // =====================================
-// USER SESSION
-// =====================================
-
-const user = JSON.parse(
-    sessionStorage.getItem("user") || "null"
-);
-
-if (!user) {
-
-    location.replace("splash.html");
-
-} else {
-
-    document.querySelector("#welcome").textContent =
-        `Hello, ${user.name}!`;
-
-}
-
-
-// =====================================
-// LOG OUT
-// =====================================
-
-const logout = document.querySelector("#logout");
-
-logout.addEventListener("click", () => {
-
-    sessionStorage.removeItem("user");
-
-    location.href = "splash.html";
-
-});
-
-
-// =====================================
-// ARROW FUNCTIONS
+// WEEK 4: ARROW FUNCTIONS
 // =====================================
 
 const double = (n) => n * 2;
@@ -56,37 +12,19 @@ const isLong = (text) => text.length > 20;
 
 
 // =====================================
-// ARRAY METHODS
+// WEEK 4: ARRAY METHODS
 // =====================================
 
 const items = [
-
     { name: "Coffee sachet", price: 8 },
-
     { name: "Biscuit", price: 12 },
-
     { name: "Softdrink", price: 25 },
-
     { name: "Candy", price: 2 }
-
 ];
 
+const names = items.map((item) => item.name);
 
-// MAP
-
-const names = items.map(
-    (item) => item.name
-);
-
-
-// FILTER
-
-const cheap = items.filter(
-    (item) => item.price < 20
-);
-
-
-// REDUCE
+const cheap = items.filter((item) => item.price < 20);
 
 const total = items.reduce(
     (sum, item) => sum + item.price,
@@ -95,199 +33,312 @@ const total = items.reduce(
 
 
 // =====================================
-// DESTRUCTURING AND SPREAD
+// WEEK 4: DESTRUCTURING AND SPREAD
 // =====================================
 
-const notice = {
-
+const exampleNotice = {
     id: 1,
     title: "Library hours",
     pinned: false
-
 };
 
-
-// DESTRUCTURING
-
-const { title } = notice;
-
-
-// SPREAD
+const { title } = exampleNotice;
 
 const pinnedNotice = {
-
-    ...notice,
+    ...exampleNotice,
     pinned: true
+};
 
+
+// Make exercises available for testing
+// in the browser Console.
+
+window.lab4Exercises = {
+    double,
+    greet,
+    isLong,
+    names,
+    cheap,
+    total,
+    title,
+    exampleNotice,
+    pinnedNotice
 };
 
 
 // =====================================
-// JAVASCRIPT EXERCISE CHECKS
+// CHECK LOGIN
 // =====================================
 
-// These checks run without cluttering the Console.
+const user = JSON.parse(
+    sessionStorage.getItem("user") || "null"
+);
 
-console.assert(double(4) === 8);
+if (!user) {
 
-console.assert(greet("Ana") === "Hello, Ana");
+    window.location.replace("splash.html");
 
-console.assert(isLong("short") === false);
+} else {
 
-console.assert(names.length === 4);
+    document.querySelector("#welcome").textContent =
+        `Hello, ${user.name}`;
 
-console.assert(cheap.length === 3);
+    document.querySelector("#logout")
+        .addEventListener("click", () => {
 
-console.assert(total === 47);
+            sessionStorage.removeItem("user");
 
-console.assert(title === "Library hours");
+            window.location.href = "splash.html";
 
-console.assert(notice.pinned === false);
+        });
 
-console.assert(pinnedNotice.pinned === true);
+}
 
 
 // =====================================
-// DOM ELEMENTS
+// SELECT HTML ELEMENTS
 // =====================================
 
 const list = document.querySelector("#list");
 
 const search = document.querySelector("#search");
 
-const resultCount =
-    document.querySelector("#result-count");
+const category = document.querySelector("#category");
+
+const searchButton =
+    document.querySelector("#searchButton");
 
 
 // =====================================
-// RENDER NOTICES
+// LOAD SAVED NOTICES
+// =====================================
+
+let customNotices = JSON.parse(
+    localStorage.getItem("rosarioCustomNotices") || "[]"
+);
+
+let allNotices = [
+    ...notices,
+    ...customNotices
+];
+
+
+// =====================================
+// DISPLAY NOTICES
 // =====================================
 
 function render(items) {
 
-    // CLEAR EXISTING NOTICES
+    list.innerHTML = "";
 
-    list.replaceChildren();
+    if (items.length === 0) {
 
+        const li = document.createElement("li");
 
-    // DISPLAY NOTICES
+        li.textContent = "No notices found.";
 
-    items.forEach((n) => {
+        list.appendChild(li);
 
-        const article =
-            document.createElement("article");
+        return;
+    }
 
-        article.className = "notice";
+    items.forEach((notice) => {
 
+        const li = document.createElement("li");
 
-        // PINNED NOTICE
+        li.className = "notice-card";
 
-        if (n.pinned) {
+        const heading = document.createElement("h3");
 
-            article.classList.add("pinned");
+        heading.textContent = notice.title;
 
-        }
+        const info = document.createElement("small");
 
+        info.textContent =
+            notice.category +
+            (notice.date ? ` | ${notice.date}` : "");
 
-        // NOTICE TITLE
+        const message = document.createElement("p");
 
-        const heading =
-            document.createElement("h3");
+        message.textContent = notice.message;
 
-        heading.textContent = n.title;
+        const link = document.createElement("a");
 
+        link.href =
+            `announcement.html?id=${encodeURIComponent(notice.id)}`;
 
-        // CATEGORY
+        link.textContent = "See more →";
 
-        const category =
-            document.createElement("span");
+        li.appendChild(heading);
 
-        category.className = "tag";
+        li.appendChild(info);
 
-        category.textContent = n.category;
+        li.appendChild(message);
 
+        li.appendChild(link);
 
-        // DESCRIPTION
-
-        const description =
-            document.createElement("p");
-
-        description.textContent = n.message;
-
-
-        // ADD CONTENT
-
-        article.appendChild(heading);
-
-        article.appendChild(category);
-
-        article.appendChild(description);
-
-
-        // PINNED LABEL
-
-        if (n.pinned) {
-
-            const pinnedLabel =
-                document.createElement("p");
-
-            pinnedLabel.className =
-                "pinned-label";
-
-            pinnedLabel.textContent =
-                "📌 Pinned Notice";
-
-            article.appendChild(pinnedLabel);
-
-        }
-
-
-        // ADD ARTICLE TO GRID
-
-        list.appendChild(article);
+        list.appendChild(li);
 
     });
-
-
-    // UPDATE RESULT COUNT
-
-    resultCount.textContent =
-        `${items.length} notice(s) found.`;
 
 }
 
 
 // =====================================
-// DISPLAY ALL NOTICES
+// SEARCH AND FILTER
 // =====================================
 
-render(notices);
-
-
-// =====================================
-// SEARCH EVENT
-// =====================================
-
-search.addEventListener("input", () => {
+function filterNotices() {
 
     const text = search.value
         .trim()
         .toLowerCase();
 
+    const selectedCategory = category.value;
 
-    const matches = notices.filter((n) => {
+    const matches = allNotices.filter((notice) => {
 
-        return (
-            n.title.toLowerCase().includes(text) ||
+        const matchesText =
+            notice.title.toLowerCase().includes(text) ||
+            notice.message.toLowerCase().includes(text);
 
-            n.message.toLowerCase().includes(text) ||
+        const matchesCategory =
+            selectedCategory === "All" ||
+            notice.category === selectedCategory;
 
-            n.category.toLowerCase().includes(text)
-        );
+        return matchesText && matchesCategory;
 
     });
 
-
     render(matches);
 
+}
+
+
+// Search while typing
+search.addEventListener("input", filterNotices);
+
+// Filter when category changes
+category.addEventListener("change", filterNotices);
+
+// Search button
+searchButton.addEventListener("click", filterNotices);
+
+
+// =====================================
+// POST A NOTICE
+// =====================================
+
+const postForm = document.querySelector("#postForm");
+
+const postStatus = document.querySelector("#postStatus");
+
+postForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const data = Object.fromEntries(
+        new FormData(postForm)
+    );
+
+    const newNotice = {
+
+        id: "custom-" + Date.now(),
+
+        title: data.title.trim(),
+
+        category: data.category,
+
+        date: data.date,
+
+        message: data.message.trim(),
+
+        details: data.message.trim()
+
+    };
+
+    if (!newNotice.title || !newNotice.message) {
+        postStatus.textContent =
+            "Please complete the title and message.";
+        return;
+    }
+
+    customNotices.unshift(newNotice);
+
+    localStorage.setItem(
+        "rosarioCustomNotices",
+        JSON.stringify(customNotices)
+    );
+
+    allNotices = [
+        ...notices,
+        ...customNotices
+    ];
+
+    postForm.reset();
+
+    search.value = "";
+
+    category.value = "All";
+
+    filterNotices();
+
+    postStatus.textContent =
+        "Your demo notice was successfully added!";
+
 });
+
+
+// =====================================
+// INITIAL DISPLAY
+// =====================================
+
+render(allNotices);
+
+
+// SEARCH AND FILTER NOTICES
+
+function filterNotices() {
+
+    const searchText = document
+        .querySelector("#search")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const selectedCategory = document
+        .querySelector("#category")
+        .value;
+
+    const filteredNotices = allNotices.filter((notice) => {
+
+        const matchesSearch =
+            notice.title.toLowerCase().includes(searchText) ||
+            notice.message.toLowerCase().includes(searchText) ||
+            notice.category.toLowerCase().includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            notice.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    render(filteredNotices);
+}
+
+
+// Search automatically while typing
+document.querySelector("#search")
+    .addEventListener("input", filterNotices);
+
+
+// Filter when category changes
+document.querySelector("#category")
+    .addEventListener("change", filterNotices);
+
+
+// Search when button is clicked
+document.querySelector("#searchButton")
+    .addEventListener("click", filterNotices);
